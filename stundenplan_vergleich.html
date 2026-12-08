@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wie viel Hochschule? Stundenplan-Vergleich 3IT26-1</title>
+<meta name="claude:search" content="Vergleich der Stundenpläne aller veröffentlichten Studiengruppen der DHSN Dresden (Matrikel 2026) im ersten Studienjahr. Balkendiagramm und Tabelle zu Wochenstunden, langen Tagen und Abendveranstaltungen, mit Methodik. Auch bekannt als Stundenplan-Auswertung oder Belastungsvergleich.">
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1d2330;--mut:#5d6573;--line:#d9d4c8;--bar:#9aa7b8;--hl:#c4381f;--hlbg:#fbe9e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15181e;--card:#1d2129;--ink:#eceae4;--mut:#a3a9b5;--line:#343a46;--bar:#5d6a7d;--hl:#ff7a5c;--hlbg:#3a2420}}
+:root[data-theme="dark"]{--bg:#15181e;--card:#1d2129;--ink:#eceae4;--mut:#a3a9b5;--line:#343a46;--bar:#5d6a7d;--hl:#ff7a5c;--hlbg:#3a2420}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{font:700 clamp(28px,6vw,44px)/1.1 "Trebuchet MS",Arial,sans-serif;margin:0 0 10px;letter-spacing:-.02em}
+h2{font:700 20px "Trebuchet MS",Arial,sans-serif;margin:38px 0 12px}
+.lead{color:var(--mut);margin:0 0 22px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 6px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.fact b{display:block;font:700 30px "Trebuchet MS",Arial,sans-serif;color:var(--hl)}
+.fact span{font-size:14px;color:var(--mut)}
+.row{display:grid;grid-template-columns:96px 1fr 56px;align-items:center;gap:10px;margin:7px 0;font:14px "Trebuchet MS",Arial,sans-serif}
+.track{background:var(--line);border-radius:5px;height:22px;overflow:hidden}
+.fill{height:100%;background:var(--bar);border-radius:5px}
+.row.me .fill{background:var(--hl)}
+.row.me{font-weight:700}
+.val{text-align:right;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:640px;font:14px "Trebuchet MS",Arial,sans-serif}
+th,td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:600}
+tr.me td{background:var(--hlbg);font-weight:700}
+tr:last-child td{border-bottom:0}
+ul{padding-left:20px}li{margin:6px 0}
+.note{font-size:14px;color:var(--mut)}
+@media print{body{background:#fff;color:#000}.fill{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main>
+<h1>Wie viel Hochschule haben wir?</h1>
+<p class="lead">Auswertung aller veröffentlichten Stundenpläne der Gruppen Matrikel 2026 an der DHSN Dresden, Studienjahr 1 (01.10.2026 bis 30.09.2027). Basis sind die Webcal-Dateien aus dem Stundenplan-System, Stand 08.12.2026.</p>
+
+<div class="facts" id="facts"></div>
+
+<h2>Ø Veranstaltungsstunden pro Theoriewoche</h2>
+<div id="bars"></div>
+
+<h2>Alle Gruppen im Überblick</h2>
+<div class="tw"><table id="tbl"></table></div>
+
+<h2>So wurde gerechnet</h2>
+<ul class="note">
+<li>Eine Stunde sind 60 Minuten Veranstaltungszeit (ein Block von 90 Minuten zählt 1,5 Stunden). Parallele Einträge zur gleichen Zeit (Untergruppen) zählen nur einmal.</li>
+<li>„Ø pro Theoriewoche“ ist der Durchschnitt über alle Wochen, in denen die Gruppe Veranstaltungen hat. Praxiswochen ohne Veranstaltungen zählen nicht mit.</li>
+<li>„Lange Tage“ sind Tage, an denen zwischen erster und letzter Veranstaltung mehr als 8 Stunden liegen. „Abends“ sind Tage mit Veranstaltungsende ab 18:00 Uhr.</li>
+<li>Die Pläne sind unterschiedlich weit veröffentlicht und einige Gruppen starten erst im November. Die Gesamtstunden sind deshalb nur eingeschränkt vergleichbar, der Wochendurchschnitt ist belastbarer.</li>
+<li>Gleiche Pläne sind zusammengefasst: 3FB26-1 und 3FB26-1.1 sowie 3WI26-1 und 3WI26-2.</li>
+<li>Die Stundenpläne zeigen nur Präsenzzeit. Selbststudium und Praxisphasen sind nicht enthalten, die Gesamtbelastung kann also anders verteilt sein. Alle Studiengänge haben je Semester die gleichen Credits.</li>
+</ul>
+</main>
+<script>
+var D=[
+["3IT26-1",30.4,43.5,64,108,52,730,true],
+["3HT26-1",24.6,39.0,31,111,7,615],
+["3MI26-1",22.4,36.0,23,109,22,560],
+["3AM26-1",21.8,51.2,34,105,13,611],
+["3LE26-1",20.8,51.2,30,97,15,542],
+["3SP26-2",18.7,36.0,13,59,14,300],
+["3FB26-1 / -1.1",16.2,42.0,12,83,4,388],
+["3SP26-1",15.0,37.5,19,63,35,330],
+["3WI26-1 / -2",14.5,31.5,7,84,3,363],
+["3IN26-1",13.1,25.5,8,71,3,314],
+["3HA26-1 (BWL Handel)",13.1,28.5,8,71,2,314]
+];
+var me=D[0],ha=D[D.length-1];
+var f=document.getElementById('facts');
+function fact(n,t){var d=document.createElement('div');d.className='fact';d.innerHTML='<b>'+n+'</b><span>'+t+'</span>';f.appendChild(d)}
+fact((me[1]/ha[1]).toFixed(1).replace('.',',')+'×','so viele Veranstaltungsstunden pro Woche wie BWL Handel ('+String(me[1]).replace('.',',')+' zu '+String(ha[1]).replace('.',',')+' h)');
+fact('Platz 1','von 11 Plänen bei den Wochenstunden');
+fact(Math.round(me[3]/me[4]*100)+' %','der Tage mit mehr als 8 h zwischen erster und letzter Veranstaltung');
+var bars=document.getElementById('bars'),max=34;
+D.forEach(function(r){
+ var d=document.createElement('div');d.className='row'+(r[7]?' me':'');
+ d.innerHTML='<span>'+r[0].split(' ')[0]+'</span><div class="track"><div class="fill" style="width:'+(r[1]/max*100)+'%"></div></div><span class="val">'+String(r[1]).replace('.',',')+'</span>';
+ bars.appendChild(d)});
+var t='<tr><th>Gruppe</th><th>Ø h / Woche</th><th>Max. Woche (h)</th><th>Lange Tage</th><th>Abends ab 18 Uhr</th><th>Gesamt h (veröff.)</th></tr>';
+D.forEach(function(r){t+='<tr'+(r[7]?' class="me"':'')+'><td>'+r[0]+'</td><td>'+String(r[1]).replace('.',',')+'</td><td>'+String(r[2]).replace('.',',')+'</td><td>'+r[3]+' von '+r[4]+'</td><td>'+r[5]+'</td><td>'+r[6]+'</td></tr>'});
+document.getElementById('tbl').innerHTML=t;
+</script>
+</body>
+</html>

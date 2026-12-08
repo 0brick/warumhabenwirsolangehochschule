@@ -1,0 +1,4 @@
+.charts {
+  display: grid;
+  gap: var(--cui-space-5);
+}
