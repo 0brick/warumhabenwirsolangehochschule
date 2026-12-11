@@ -1,4 +1,37 @@
-.charts {
-  display: grid;
-  gap: var(--cui-space-5);
+.page-title {
+  margin: 0;
+  font-size: var(--cui-fz-h2);
+}
+
+.page-lead {
+  max-width: 66ch;
+  margin: var(--cui-space-3) 0 var(--cui-space-6);
+  color: var(--cui-text-muted);
+}
+
+/* The civic-ui end drawer is 340px wide; the group statistics need more room.
+   The extra classes are needed to win over the component's own scoped rule. */
+.cui-modal-backdrop.cui-modal-backdrop--end > .cui-modal--end {
+  width: min(48rem, 92vw);
+}
+
+/* Narrow phones: keep the header, the title and the four Matrikel tabs inside the
+   viewport instead of letting them push the page sideways. */
+@media (width <= 400px) {
+  .page-title {
+    font-size: clamp(2rem, 7vw, 2.6rem);
+    hyphens: none;
+  }
+
+  .cui-site-header .cui-navbar .cui-navbar__inner {
+    gap: var(--cui-space-2);
+  }
+
+  .cui-site-header .cui-navbar__brand a.brand {
+    font-size: 1.5rem;
+  }
+
+  .cui-tabs__list--fill .cui-tabs__tab {
+    padding-inline: var(--cui-space-2);
+  }
 }

@@ -1,11 +1,13 @@
 {
-  "name": "warumhabenwirsolangehochschule",
+  "name": "stundenplanvergleich",
   "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "run-p type-check \"build-only {@}\" --",
+    "data": "node scripts/fetch-plans.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "dev": "npm run data && vite",
+    "build": "npm run data && run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
     "build-only": "vite build",
     "type-check": "vue-tsc --build"

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { ChartRow } from '../data/groups'
+import type { ChartRow } from '../data/plans'
 
 const props = withDefaults(
   defineProps<{
@@ -11,8 +11,10 @@ const props = withDefaults(
     max?: number
     /** Unit behind each value, e.g. "h". */
     unit?: string
+    /** Makes every bar a button that reports its label. */
+    onSelect?: (label: string) => void
   }>(),
-  { note: '', max: 0, unit: '' },
+  { note: '', max: 0, unit: '', onSelect: undefined },
 )
 
 const ceiling = computed(() =>
@@ -27,19 +29,34 @@ function barWidth(value: number) {
 <template>
   <figure class="chart">
     <figcaption class="chart-caption">
-      <h3 class="chart-title">{{ title }}</h3>
+      <h2 class="chart-title">{{ title }}</h2>
       <p v-if="note" class="chart-note">{{ note }}</p>
     </figcaption>
     <ul class="chart-rows">
-      <li v-for="row in rows" :key="row.label" class="chart-row" :class="{ 'is-me': row.me }">
-        <span class="chart-label">{{ row.label }}</span>
-        <span class="chart-track" aria-hidden="true">
-          <span class="chart-bar" :style="{ width: barWidth(row.value) }" />
-        </span>
-        <span class="chart-value">
-          {{ row.display }}<template v-if="unit">&nbsp;{{ unit }}</template>
-          <span v-if="row.me" class="cui-visually-hidden">, unsere Gruppe</span>
-        </span>
+      <li v-for="row in rows" :key="row.label">
+        <button
+          v-if="onSelect"
+          type="button"
+          class="chart-row chart-row--action"
+          @click="onSelect(row.label)"
+        >
+          <span class="chart-label">{{ row.label }}</span>
+          <span class="chart-track" aria-hidden="true">
+            <span class="chart-bar" :style="{ width: barWidth(row.value) }" />
+          </span>
+          <span class="chart-value">
+            {{ row.display }}<template v-if="unit">&nbsp;{{ unit }}</template>
+          </span>
+        </button>
+        <div v-else class="chart-row">
+          <span class="chart-label">{{ row.label }}</span>
+          <span class="chart-track" aria-hidden="true">
+            <span class="chart-bar" :style="{ width: barWidth(row.value) }" />
+          </span>
+          <span class="chart-value">
+            {{ row.display }}<template v-if="unit">&nbsp;{{ unit }}</template>
+          </span>
+        </div>
       </li>
     </ul>
   </figure>
@@ -84,6 +101,23 @@ function barWidth(value: number) {
   align-items: center;
   gap: var(--cui-space-3);
   font-size: var(--cui-fz-sm);
+  text-align: left;
+}
+
+.chart-row--action {
+  width: 100%;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.chart-row--action:hover .chart-track,
+.chart-row--action:focus-visible .chart-track {
+  outline: 2px solid var(--cui-focus-ring);
+  outline-offset: 2px;
 }
 
 .chart-label {
@@ -113,24 +147,19 @@ function barWidth(value: number) {
   white-space: nowrap;
 }
 
-.chart-row.is-me .chart-label,
-.chart-row.is-me .chart-value {
-  color: var(--cui-text);
-  font-weight: 700;
-}
-
-.chart-row.is-me .chart-bar {
-  background: var(--cui-primary);
-}
-
 @media (width <= 480px) {
   .chart {
     padding: var(--cui-space-4);
   }
 
+  /* Label column grows with the text so group codes never break mid-code. */
   .chart-row {
-    grid-template-columns: 6.8rem minmax(0, 1fr) 5.2rem;
+    grid-template-columns: auto minmax(0, 1fr) 5.2rem;
     gap: var(--cui-space-2);
+  }
+
+  .chart-label {
+    white-space: nowrap;
   }
 }
 </style>
